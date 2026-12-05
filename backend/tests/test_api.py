@@ -58,6 +58,30 @@ def test_health_and_dataset_list():
     assert response.status_code == 200
     assert len(response.json()[0]["cases"]) >= 20
 
+def test_benchmark_info_exposes_version_and_synthetic_case_count():
+    response=client.get("/api/v1/benchmarks")
+    assert response.status_code==200
+    assert response.json()["version"]=="2.1.0"
+    assert response.json()["case_count"]==120
+    assert response.json()["clinical_validity"]=="not_assessed"
+
+def test_benchmark_run_persists_metrics_and_gold_outcomes():
+    response=client.post("/api/v1/benchmarks/runs",json={"mode":"deterministic","repeat_count":2,"case_ids":["B21-01-01","B21-06-01"]})
+    assert response.status_code==201
+    payload=response.json()
+    assert payload["dataset_version"]=="2.1.0"
+    assert payload["repeat_count"]==2
+    assert len(payload["results"])==2
+    assert payload["metrics"]["dataset_size"]==2
+    assert client.get("/api/v1/benchmarks/runs").json()[0]["id"]==payload["id"]
+    assert client.get(f"/api/v1/benchmarks/compare?run_a={payload['id']}&run_b={payload['id']}").json()["same_dataset_version"]
+
+def test_benchmark_api_rejects_duplicate_and_unknown_case_ids():
+    duplicate=client.post("/api/v1/benchmarks/runs",json={"case_ids":["B21-01-01","B21-01-01"]})
+    assert duplicate.status_code==422
+    unknown=client.post("/api/v1/benchmarks/runs",json={"case_ids":["unknown"]})
+    assert unknown.status_code==422
+
 def test_run_persists_and_can_be_read_back():
     response = client.post("/api/v1/evaluations/run", json={"model_name":"test-config", "cases":[minimal_case()], "outputs":[{"case_id":"case-1", "response":"Value is 2"}]})
     assert response.status_code == 200

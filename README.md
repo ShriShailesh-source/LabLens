@@ -1,6 +1,6 @@
 # LabLens
 
-LabLens is a local engineering platform for evaluating and comparing healthcare AI outputs using fictional scenarios. It is not a medical chatbot or a clinical validation product. All automated findings are limited to deterministic text and numeric checks against supplied criteria.
+LabLens is a local engineering platform for evaluating and comparing healthcare AI outputs using fictional scenarios. It is not a medical chatbot or a clinical validation product. Automated findings combine deterministic checks and optional probabilistic semantic judgments against supplied references; neither establishes medical truth.
 
 ## Project structure
 
@@ -9,8 +9,11 @@ LabLens is a local engineering platform for evaluating and comparing healthcare 
 - `backend/app/schemas` — validated Pydantic contracts
 - `backend/app/services` — run orchestration and comparison logic
 - `backend/app/evaluators` — pluggable evaluator interface and deterministic checks
+- `backend/app/benchmarks` — versioned synthetic gold benchmark, runner, and metrics
 - `backend/app/datasets` — 20 synthetic starter scenarios
+- `backend/app/benchmarks/data` — 120 human-labelled benchmark cases, dataset v2.1.0
 - `backend/tests` — evaluator unit and API integration tests
+- `.github/workflows/ci.yml` — backend/frontend tests, production build, and whitespace check
 - `src` — React, TypeScript and Recharts engineering dashboard
 
 ## Run locally
@@ -113,3 +116,35 @@ python -m pytest
 ```
 
 The backend suite covers Phase 1.1 deterministic cases, semantic schema validation, provider timeouts/configuration, prompt injection, migration preservation, endpoint modes, persistence, comparison, and hybrid failure preservation. All LLM provider calls in tests are mocked. `npm test` runs frontend mode/config/result/comparison rendering tests, the TypeScript check, and the production Vite build.
+
+## Phase 2.1 evaluator benchmark
+
+The committed benchmark is `backend/app/benchmarks/data/lablens_benchmark_v1.json`, dataset version `2.1.0`, containing 120 unique fictional cases (12 each across ten categories). The reproducible fixture generator is `backend/app/benchmarks/generate_dataset.py`. Every record includes synthetic input, supplied context, expected output, generated response, explicit expected finding types, expected pass/fail, relevant semantic dimensions, and severity. Examples use fictional markers and arbitrary units only; they contain no patient records or clinical recommendations.
+
+### Labelling methodology
+
+Cases were authored from deterministic templates and individually assigned expected outcomes by comparing each generated response to its supplied context and expected output. `expected_findings` lists finding types required for that case; an empty list means no finding is required. The benchmark does not infer an unlisted false negative from absence alone. Labels test evaluator behavior against the written synthetic reference; they are not medical facts. The generator, labels, and dataset version are committed together so changes can be reviewed and versioned.
+
+### Run locally
+
+Start the backend and React app as described above, open **Benchmarking**, select deterministic, semantic, or hybrid mode, choose an optional repeat count (1–20), and optionally enter comma-separated case IDs to repeat selected semantic cases. Deterministic mode requires no provider setup. Semantic and hybrid modes require backend provider environment variables and incur provider usage. Automated tests use mocked providers and make no live model calls.
+
+From the backend folder, run the deterministic benchmark directly:
+
+```powershell
+python -c "import asyncio; from app.benchmarks.runner import run_benchmark; print(asyncio.run(run_benchmark('deterministic'))['metrics'])"
+```
+
+The API provides `GET /api/v1/benchmarks` for dataset metadata, `POST /api/v1/benchmarks/runs` to execute and persist a run, `GET /api/v1/benchmarks/runs` to inspect stored runs, and `GET /api/v1/benchmarks/compare?run_a=1&run_b=2` to compare recorded evaluator versions. A run stores dataset and evaluator version, provider/model identifier, mode, timestamp, per-case outcomes, human labels, metrics, and repeat summaries in SQLite. No benchmark outcome appears until a run is executed.
+
+### Metric definitions and interpretation
+
+Pass/fail metrics use **failure** as the positive class: true positive is a correctly detected expected failure; false positive is a passing case incorrectly failed; false negative is an expected failure incorrectly passed; true negative is a correctly passing case. Accuracy is `(TP+TN)/N`, precision is `TP/(TP+FP)`, recall is `TP/(TP+FN)`, F1 is the harmonic mean of precision and recall, false-positive rate is `FP/(FP+TN)`, and false-negative rate is `FN/(FN+TP)`. Zero denominators and empty datasets produce `0` rates. The dashboard shows macro means across categories and finding-level micro metrics. Finding-level false negatives are counted only when the gold case explicitly requires that finding type; the benchmark's fixed label vocabulary also lets unlisted evaluator findings count as false positives.
+
+Repeated runs use population standard deviation, min/max score range, Jaccard agreement over normalized finding sets, and the share of runs matching the first run's pass/fail outcome. Repeated outputs describe stability, not correctness. The first run per case supplies the pass/fail confusion matrix so repeats do not inflate the number of independent examples.
+
+Interpret four dimensions separately: test/software correctness says the implementation follows its specification; human-label agreement says the evaluator matches this synthetic benchmark; repeated-run consistency says outputs are stable; clinical validity is **not assessed**. Agreement and consistency are not clinical evidence. The benchmark is small, templated, language- and provider-dependent, and its labels reflect only the fictional references. The semantic judge may be wrong, and version comparisons are meaningful only when dataset version, evaluation mode, run conditions, and labels are considered. LabLens does not claim evaluator accuracy until an actual benchmark run is performed.
+
+### CI
+
+GitHub Actions runs backend pytest, frontend Vitest, TypeScript checking, production Vite build, and a whitespace check on pushes and pull requests. CI does not require LLM credentials and its provider tests are mocked.

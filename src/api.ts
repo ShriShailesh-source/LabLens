@@ -33,6 +33,14 @@ export type DashboardSummary = {
   total_test_cases:number;total_runs:number;overall_score:number|null;latest_summary:Summary|null
   recent_runs:Run[];categories:string[];limitations:string
 }
+export type BenchmarkMetrics = {
+  overall:{accuracy:number;precision:number;recall:number;f1:number;false_positive_rate:number;false_negative_rate:number;confusion_matrix:Record<string,number>;count:number}
+  per_category:Record<string,{accuracy:number;precision:number;recall:number;f1:number;false_positive_rate:number;false_negative_rate:number;confusion_matrix:Record<string,number>;count:number;finding_agreement:{matched:number;label_decisions:number;agreement_rate:number}}>
+  macro_category_average:Record<string,number>;micro_finding_average:BenchmarkMetrics['overall']
+  finding_agreement:{matched:number;label_decisions:number;agreement_rate:number}
+}
+export type BenchmarkInfo={version:string;title:string;case_count:number;categories:{id:string;description:string}[];labeling_methodology:string;evaluation_modes:EvaluationMode[];clinical_validity:string}
+export type BenchmarkRun={id:number;dataset_version:string;evaluator_version:string;provider:string;provider_model:string;mode:EvaluationMode;repeat_count:number;run_timestamp:string;metrics:BenchmarkMetrics;results:unknown[];consistency:{repeat_count:number;mean_score:number;score_stddev_mean:number;score_min:number;score_max:number;finding_agreement_mean:number;pass_consistency_mean:number;cases:unknown[];interpretation:string}}
 
 export async function api<T>(path:string,init?:RequestInit):Promise<T>{
   const response=await fetch(`${API}${path}`,{

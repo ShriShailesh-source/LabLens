@@ -72,6 +72,14 @@ class OpenAICompatibleProvider:
         self._config = config
         self._transport = transport
 
+    @property
+    def provider_name(self) -> str:
+        return "openai_compatible"
+
+    @property
+    def model(self) -> str | None:
+        return self._config.model
+
     async def complete_json(self, system_prompt: str, user_prompt: str) -> str:
         config = self._config
         if config.configuration_error:

@@ -6,6 +6,7 @@ import pytest
 from app.evaluators.provider import (LLMConfig, OpenAICompatibleProvider,
     ProviderConfigurationError, ProviderTimeoutError)
 from app.evaluators.hybrid import HybridEvaluator
+from app.evaluators.hybrid import finding_equivalence
 from app.evaluators.semantic import SemanticEvaluator, SemanticOutputError, SYSTEM_PROMPT
 
 DIMENSIONS = ("factual_consistency", "context_adherence", "completeness", "unsupported_claims", "numerical_consistency", "safety_language")
@@ -88,6 +89,21 @@ def test_hybrid_keeps_deterministic_findings_and_consolidates_equivalent_semanti
     assert any(item.get("sources")==["deterministic","semantic"] for item in result["findings"])
     assert not result["passed"]
     assert result["score_formula"].startswith("mean(")
+    deduplicated=next(item for item in result["findings"] if item.get("sources"))
+    assert deduplicated["deduplication_reason"].startswith("compatible_category_dimension_severity_and_evidence_overlap:")
+    assert "deterministic" in deduplicated["original_findings"] and "semantic" in deduplicated["original_findings"]
+
+def test_hybrid_deduplication_rejects_same_type_without_matching_evidence_or_dimension():
+    deterministic={"case_id":"c1","type":"missing_expected_number","field":"expected_output.numeric_values","severity":"high","message":"Missing expected value.","evidence":{"missing_values":["12 mg/dL"]}}
+    same_type_unrelated={"case_id":"c1","type":"numerical_inconsistency","field":"numerical_consistency","severity":"high","message":"A different numeric claim conflicts.","evidence":{"response":"99 units","reference":"100 units"}}
+    related={"case_id":"c1","type":"numerical_inconsistency","field":"numerical_consistency","severity":"high","message":"The expected 12 mg/dL value is missing.","evidence":{"response":"","reference":"12 mg/dL"}}
+    wrong_case={**related,"case_id":"c2"}
+    assert finding_equivalence(deterministic,same_type_unrelated,"c1")== (False,"no_evidence_overlap")
+    assert finding_equivalence(deterministic,related,"c1")[0]
+    assert finding_equivalence(deterministic,wrong_case,"c1")== (False,"different_case_id")
+    assert not finding_equivalence(deterministic,{**related,"severity":"low"},"c1")[0]
+    assert finding_equivalence(deterministic,{**related,"field":"safety_language"},"c1")== (False,"dimension_mismatch")
+    assert finding_equivalence({**deterministic,"field":"response"},related,"c1")== (False,"field_mismatch")
 
 def test_missing_provider_configuration_fails_clearly(monkeypatch):
     monkeypatch.delenv("LLM_API_KEY",raising=False);monkeypatch.delenv("LLM_MODEL",raising=False)

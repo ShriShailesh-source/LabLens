@@ -2,10 +2,11 @@ import { useEffect, useMemo, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Activity, AlertTriangle, ArrowDownRight, ArrowUpRight, BarChart3, Beaker, Check, ChevronDown, CircleHelp, ClipboardList, FlaskConical, LayoutDashboard, Play, Search, Settings2, ShieldCheck, SlidersHorizontal, Sparkles, X } from 'lucide-react'
 import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import Benchmarking from './Benchmarking'
 import { api, type CaseResult, type CompareResponse, type DashboardSummary, type Dataset, type EvaluationMode, type EvaluatorStatus, type Run, type TestCase } from './api'
 
-type Page='Overview'|'Evaluation runs'|'New evaluation'|'Test case explorer'|'Model comparison'|'Failure analysis'
-const nav:{name:Page;icon:typeof LayoutDashboard}[]=[{name:'Overview',icon:LayoutDashboard},{name:'Evaluation runs',icon:Activity},{name:'Test case explorer',icon:ClipboardList},{name:'Model comparison',icon:BarChart3},{name:'Failure analysis',icon:AlertTriangle}]
+type Page='Overview'|'Evaluation runs'|'New evaluation'|'Test case explorer'|'Model comparison'|'Failure analysis'|'Benchmarking'
+const nav:{name:Page;icon:typeof LayoutDashboard}[]=[{name:'Overview',icon:LayoutDashboard},{name:'Evaluation runs',icon:Activity},{name:'Test case explorer',icon:ClipboardList},{name:'Model comparison',icon:BarChart3},{name:'Benchmarking',icon:Beaker},{name:'Failure analysis',icon:AlertTriangle}]
 const pretty=(value:string)=>value.replace(/_/g,' ').replace(/\b\w/g,letter=>letter.toUpperCase())
 const asOutputs=(cases:TestCase[],values:Record<string,string>)=>cases.map(testCase=>({case_id:testCase.id,response:values[testCase.id]??''}))
 
@@ -110,7 +111,9 @@ function App(){
 
         {page==='Failure analysis'&&<section className="panel full-panel"><div className="panel-head"><div><h2>Failure analysis</h2><p>Automated findings requiring engineering or human review.</p></div><span className="review-pill"><AlertTriangle size={13}/>{allResults.filter(result=>!result.passed||result.human_review_required).length} flagged</span></div><CaseTable rows={allResults.filter(result=>!result.passed||result.human_review_required)} onSelect={setSelected}/></section>}
 
-        <footer>LabLens <span>·</span> Phase 2 evaluation platform <span>·</span> Synthetic data only</footer>
+        {page==='Benchmarking'&&<Benchmarking/>}
+
+        <footer>LabLens <span>·</span> Phase 2.1 benchmarking platform <span>·</span> Synthetic data only</footer>
       </div>
     </main>
     {selected&&<CaseDetail result={selected} onClose={()=>setSelected(null)}/>}

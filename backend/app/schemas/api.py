@@ -37,6 +37,17 @@ class EvaluationRunRequest(BaseModel):
     cases: list[TestCase] | None = None
     outputs: list[EvaluationInput] = Field(min_length=1)
 
+class BenchmarkRunRequest(BaseModel):
+    mode: Literal["deterministic", "semantic", "hybrid"] = "deterministic"
+    repeat_count: int = Field(default=1, ge=1, le=20)
+    case_ids: list[str] | None = Field(default=None, max_length=120)
+
+    @model_validator(mode="after")
+    def case_ids_are_unique(self):
+        if self.case_ids is not None and len(self.case_ids) != len(set(self.case_ids)):
+            raise ValueError("Benchmark case IDs must be unique")
+        return self
+
 class CompareRequest(BaseModel):
     model_a: str = Field(min_length=1, max_length=160)
     model_b: str = Field(min_length=1, max_length=160)

@@ -24,3 +24,18 @@ class EvaluationRecord(Base):
     summary: Mapped[dict] = mapped_column(JSON)
     results: Mapped[list] = mapped_column(JSON)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(timezone.utc), index=True)
+
+class BenchmarkRunRecord(Base):
+    """Persisted audit record for one gold-labelled benchmark execution."""
+    __tablename__ = "benchmark_runs"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    dataset_version: Mapped[str] = mapped_column(String(40), index=True)
+    evaluator_version: Mapped[str] = mapped_column(String(80), index=True)
+    provider: Mapped[str] = mapped_column(String(120))
+    provider_model: Mapped[str] = mapped_column(String(160))
+    mode: Mapped[str] = mapped_column(String(20), index=True)
+    repeat_count: Mapped[int] = mapped_column(Integer)
+    metrics: Mapped[dict] = mapped_column(JSON)
+    results: Mapped[list] = mapped_column(JSON)
+    consistency: Mapped[dict] = mapped_column(JSON)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(timezone.utc), index=True)

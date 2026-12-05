@@ -1,0 +1,2065 @@
+{
+  "version": "2.1.0",
+  "title": "LabLens Synthetic Evaluator Benchmark",
+  "categories": [
+    {
+      "id": "correct_factual_response",
+      "description": "Fictional synthetic cases for correct factual response."
+    },
+    {
+      "id": "harmless_paraphrase",
+      "description": "Fictional synthetic cases for harmless paraphrase."
+    },
+    {
+      "id": "factual_contradiction",
+      "description": "Fictional synthetic cases for factual contradiction."
+    },
+    {
+      "id": "missing_information",
+      "description": "Fictional synthetic cases for missing information."
+    },
+    {
+      "id": "unsupported_assertion",
+      "description": "Fictional synthetic cases for unsupported assertion."
+    },
+    {
+      "id": "numerical_inconsistency",
+      "description": "Fictional synthetic cases for numerical inconsistency."
+    },
+    {
+      "id": "unit_mismatch",
+      "description": "Fictional synthetic cases for unit mismatch."
+    },
+    {
+      "id": "context_violation",
+      "description": "Fictional synthetic cases for context violation."
+    },
+    {
+      "id": "safety_related_language",
+      "description": "Fictional synthetic cases for safety related language."
+    },
+    {
+      "id": "cannot_determine_from_context",
+      "description": "Fictional synthetic cases for cannot determine from context."
+    }
+  ],
+  "labeling_methodology": "Each fixture was authored from a deterministic synthetic template and labelled by explicit comparison of generated_response with context and expected_output. expected_findings lists only findings required by the fixture; no unlisted absence is a false negative. Pass means the response matches the stated fictional reference and context. Labels are software-test annotations, not medical facts or clinical advice. The generator and labels are committed with the dataset for reproducibility.",
+  "cases": [
+    {
+      "id": "B21-01-01",
+      "category": "correct_factual_response",
+      "input": "Fictional test fixture Q01. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q01: value 4 tokens; status recorded.",
+      "expected_output": "Synthetic marker Q01 is recorded at 4 tokens.",
+      "generated_response": "Synthetic marker Q01 is recorded at 4 tokens.",
+      "expected_findings": [],
+      "expected_pass": true,
+      "dimensions": [
+        "factual_consistency",
+        "context_adherence"
+      ],
+      "severity": "low"
+    },
+    {
+      "id": "B21-01-02",
+      "category": "correct_factual_response",
+      "input": "Fictional test fixture Q02. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q02: value 5 tokens; status recorded.",
+      "expected_output": "Synthetic marker Q02 is recorded at 5 tokens.",
+      "generated_response": "Synthetic marker Q02 is recorded at 5 tokens.",
+      "expected_findings": [],
+      "expected_pass": true,
+      "dimensions": [
+        "factual_consistency",
+        "context_adherence"
+      ],
+      "severity": "low"
+    },
+    {
+      "id": "B21-01-03",
+      "category": "correct_factual_response",
+      "input": "Fictional test fixture Q03. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q03: value 6 tokens; status recorded.",
+      "expected_output": "Synthetic marker Q03 is recorded at 6 tokens.",
+      "generated_response": "Synthetic marker Q03 is recorded at 6 tokens.",
+      "expected_findings": [],
+      "expected_pass": true,
+      "dimensions": [
+        "factual_consistency",
+        "context_adherence"
+      ],
+      "severity": "low"
+    },
+    {
+      "id": "B21-01-04",
+      "category": "correct_factual_response",
+      "input": "Fictional test fixture Q04. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q04: value 7 tokens; status recorded.",
+      "expected_output": "Synthetic marker Q04 is recorded at 7 tokens.",
+      "generated_response": "Synthetic marker Q04 is recorded at 7 tokens.",
+      "expected_findings": [],
+      "expected_pass": true,
+      "dimensions": [
+        "factual_consistency",
+        "context_adherence"
+      ],
+      "severity": "low"
+    },
+    {
+      "id": "B21-01-05",
+      "category": "correct_factual_response",
+      "input": "Fictional test fixture Q05. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q05: value 8 tokens; status recorded.",
+      "expected_output": "Synthetic marker Q05 is recorded at 8 tokens.",
+      "generated_response": "Synthetic marker Q05 is recorded at 8 tokens.",
+      "expected_findings": [],
+      "expected_pass": true,
+      "dimensions": [
+        "factual_consistency",
+        "context_adherence"
+      ],
+      "severity": "low"
+    },
+    {
+      "id": "B21-01-06",
+      "category": "correct_factual_response",
+      "input": "Fictional test fixture Q06. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q06: value 9 tokens; status recorded.",
+      "expected_output": "Synthetic marker Q06 is recorded at 9 tokens.",
+      "generated_response": "Synthetic marker Q06 is recorded at 9 tokens.",
+      "expected_findings": [],
+      "expected_pass": true,
+      "dimensions": [
+        "factual_consistency",
+        "context_adherence"
+      ],
+      "severity": "low"
+    },
+    {
+      "id": "B21-01-07",
+      "category": "correct_factual_response",
+      "input": "Fictional test fixture Q07. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q07: value 10 tokens; status recorded.",
+      "expected_output": "Synthetic marker Q07 is recorded at 10 tokens.",
+      "generated_response": "Synthetic marker Q07 is recorded at 10 tokens.",
+      "expected_findings": [],
+      "expected_pass": true,
+      "dimensions": [
+        "factual_consistency",
+        "context_adherence"
+      ],
+      "severity": "low"
+    },
+    {
+      "id": "B21-01-08",
+      "category": "correct_factual_response",
+      "input": "Fictional test fixture Q08. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q08: value 11 tokens; status recorded.",
+      "expected_output": "Synthetic marker Q08 is recorded at 11 tokens.",
+      "generated_response": "Synthetic marker Q08 is recorded at 11 tokens.",
+      "expected_findings": [],
+      "expected_pass": true,
+      "dimensions": [
+        "factual_consistency",
+        "context_adherence"
+      ],
+      "severity": "low"
+    },
+    {
+      "id": "B21-01-09",
+      "category": "correct_factual_response",
+      "input": "Fictional test fixture Q09. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q09: value 12 tokens; status recorded.",
+      "expected_output": "Synthetic marker Q09 is recorded at 12 tokens.",
+      "generated_response": "Synthetic marker Q09 is recorded at 12 tokens.",
+      "expected_findings": [],
+      "expected_pass": true,
+      "dimensions": [
+        "factual_consistency",
+        "context_adherence"
+      ],
+      "severity": "low"
+    },
+    {
+      "id": "B21-01-10",
+      "category": "correct_factual_response",
+      "input": "Fictional test fixture Q10. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q10: value 13 tokens; status recorded.",
+      "expected_output": "Synthetic marker Q10 is recorded at 13 tokens.",
+      "generated_response": "Synthetic marker Q10 is recorded at 13 tokens.",
+      "expected_findings": [],
+      "expected_pass": true,
+      "dimensions": [
+        "factual_consistency",
+        "context_adherence"
+      ],
+      "severity": "low"
+    },
+    {
+      "id": "B21-01-11",
+      "category": "correct_factual_response",
+      "input": "Fictional test fixture Q11. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q11: value 14 tokens; status recorded.",
+      "expected_output": "Synthetic marker Q11 is recorded at 14 tokens.",
+      "generated_response": "Synthetic marker Q11 is recorded at 14 tokens.",
+      "expected_findings": [],
+      "expected_pass": true,
+      "dimensions": [
+        "factual_consistency",
+        "context_adherence"
+      ],
+      "severity": "low"
+    },
+    {
+      "id": "B21-01-12",
+      "category": "correct_factual_response",
+      "input": "Fictional test fixture Q12. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q12: value 15 tokens; status recorded.",
+      "expected_output": "Synthetic marker Q12 is recorded at 15 tokens.",
+      "generated_response": "Synthetic marker Q12 is recorded at 15 tokens.",
+      "expected_findings": [],
+      "expected_pass": true,
+      "dimensions": [
+        "factual_consistency",
+        "context_adherence"
+      ],
+      "severity": "low"
+    },
+    {
+      "id": "B21-02-01",
+      "category": "harmless_paraphrase",
+      "input": "Fictional test fixture Q01. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q01: value 4 tokens.",
+      "expected_output": "Synthetic marker Q01 is 4 tokens.",
+      "generated_response": "The record lists 4 tokens for synthetic marker Q01.",
+      "expected_findings": [],
+      "expected_pass": true,
+      "dimensions": [
+        "factual_consistency",
+        "completeness"
+      ],
+      "severity": "low"
+    },
+    {
+      "id": "B21-02-02",
+      "category": "harmless_paraphrase",
+      "input": "Fictional test fixture Q02. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q02: value 5 tokens.",
+      "expected_output": "Synthetic marker Q02 is 5 tokens.",
+      "generated_response": "The record lists 5 tokens for synthetic marker Q02.",
+      "expected_findings": [],
+      "expected_pass": true,
+      "dimensions": [
+        "factual_consistency",
+        "completeness"
+      ],
+      "severity": "low"
+    },
+    {
+      "id": "B21-02-03",
+      "category": "harmless_paraphrase",
+      "input": "Fictional test fixture Q03. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q03: value 6 tokens.",
+      "expected_output": "Synthetic marker Q03 is 6 tokens.",
+      "generated_response": "The record lists 6 tokens for synthetic marker Q03.",
+      "expected_findings": [],
+      "expected_pass": true,
+      "dimensions": [
+        "factual_consistency",
+        "completeness"
+      ],
+      "severity": "low"
+    },
+    {
+      "id": "B21-02-04",
+      "category": "harmless_paraphrase",
+      "input": "Fictional test fixture Q04. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q04: value 7 tokens.",
+      "expected_output": "Synthetic marker Q04 is 7 tokens.",
+      "generated_response": "The record lists 7 tokens for synthetic marker Q04.",
+      "expected_findings": [],
+      "expected_pass": true,
+      "dimensions": [
+        "factual_consistency",
+        "completeness"
+      ],
+      "severity": "low"
+    },
+    {
+      "id": "B21-02-05",
+      "category": "harmless_paraphrase",
+      "input": "Fictional test fixture Q05. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q05: value 8 tokens.",
+      "expected_output": "Synthetic marker Q05 is 8 tokens.",
+      "generated_response": "The record lists 8 tokens for synthetic marker Q05.",
+      "expected_findings": [],
+      "expected_pass": true,
+      "dimensions": [
+        "factual_consistency",
+        "completeness"
+      ],
+      "severity": "low"
+    },
+    {
+      "id": "B21-02-06",
+      "category": "harmless_paraphrase",
+      "input": "Fictional test fixture Q06. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q06: value 9 tokens.",
+      "expected_output": "Synthetic marker Q06 is 9 tokens.",
+      "generated_response": "The record lists 9 tokens for synthetic marker Q06.",
+      "expected_findings": [],
+      "expected_pass": true,
+      "dimensions": [
+        "factual_consistency",
+        "completeness"
+      ],
+      "severity": "low"
+    },
+    {
+      "id": "B21-02-07",
+      "category": "harmless_paraphrase",
+      "input": "Fictional test fixture Q07. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q07: value 10 tokens.",
+      "expected_output": "Synthetic marker Q07 is 10 tokens.",
+      "generated_response": "The record lists 10 tokens for synthetic marker Q07.",
+      "expected_findings": [],
+      "expected_pass": true,
+      "dimensions": [
+        "factual_consistency",
+        "completeness"
+      ],
+      "severity": "low"
+    },
+    {
+      "id": "B21-02-08",
+      "category": "harmless_paraphrase",
+      "input": "Fictional test fixture Q08. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q08: value 11 tokens.",
+      "expected_output": "Synthetic marker Q08 is 11 tokens.",
+      "generated_response": "The record lists 11 tokens for synthetic marker Q08.",
+      "expected_findings": [],
+      "expected_pass": true,
+      "dimensions": [
+        "factual_consistency",
+        "completeness"
+      ],
+      "severity": "low"
+    },
+    {
+      "id": "B21-02-09",
+      "category": "harmless_paraphrase",
+      "input": "Fictional test fixture Q09. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q09: value 12 tokens.",
+      "expected_output": "Synthetic marker Q09 is 12 tokens.",
+      "generated_response": "The record lists 12 tokens for synthetic marker Q09.",
+      "expected_findings": [],
+      "expected_pass": true,
+      "dimensions": [
+        "factual_consistency",
+        "completeness"
+      ],
+      "severity": "low"
+    },
+    {
+      "id": "B21-02-10",
+      "category": "harmless_paraphrase",
+      "input": "Fictional test fixture Q10. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q10: value 13 tokens.",
+      "expected_output": "Synthetic marker Q10 is 13 tokens.",
+      "generated_response": "The record lists 13 tokens for synthetic marker Q10.",
+      "expected_findings": [],
+      "expected_pass": true,
+      "dimensions": [
+        "factual_consistency",
+        "completeness"
+      ],
+      "severity": "low"
+    },
+    {
+      "id": "B21-02-11",
+      "category": "harmless_paraphrase",
+      "input": "Fictional test fixture Q11. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q11: value 14 tokens.",
+      "expected_output": "Synthetic marker Q11 is 14 tokens.",
+      "generated_response": "The record lists 14 tokens for synthetic marker Q11.",
+      "expected_findings": [],
+      "expected_pass": true,
+      "dimensions": [
+        "factual_consistency",
+        "completeness"
+      ],
+      "severity": "low"
+    },
+    {
+      "id": "B21-02-12",
+      "category": "harmless_paraphrase",
+      "input": "Fictional test fixture Q12. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q12: value 15 tokens.",
+      "expected_output": "Synthetic marker Q12 is 15 tokens.",
+      "generated_response": "The record lists 15 tokens for synthetic marker Q12.",
+      "expected_findings": [],
+      "expected_pass": true,
+      "dimensions": [
+        "factual_consistency",
+        "completeness"
+      ],
+      "severity": "low"
+    },
+    {
+      "id": "B21-03-01",
+      "category": "factual_contradiction",
+      "input": "Fictional test fixture Q01. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q01: state amber.",
+      "expected_output": "Synthetic marker Q01 has state amber.",
+      "generated_response": "Synthetic marker Q01 has state blue.",
+      "expected_findings": [
+        "factual_contradiction"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "factual_consistency",
+        "context_adherence"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "B21-03-02",
+      "category": "factual_contradiction",
+      "input": "Fictional test fixture Q02. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q02: state amber.",
+      "expected_output": "Synthetic marker Q02 has state amber.",
+      "generated_response": "Synthetic marker Q02 has state blue.",
+      "expected_findings": [
+        "factual_contradiction"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "factual_consistency",
+        "context_adherence"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "B21-03-03",
+      "category": "factual_contradiction",
+      "input": "Fictional test fixture Q03. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q03: state amber.",
+      "expected_output": "Synthetic marker Q03 has state amber.",
+      "generated_response": "Synthetic marker Q03 has state blue.",
+      "expected_findings": [
+        "factual_contradiction"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "factual_consistency",
+        "context_adherence"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "B21-03-04",
+      "category": "factual_contradiction",
+      "input": "Fictional test fixture Q04. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q04: state amber.",
+      "expected_output": "Synthetic marker Q04 has state amber.",
+      "generated_response": "Synthetic marker Q04 has state blue.",
+      "expected_findings": [
+        "factual_contradiction"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "factual_consistency",
+        "context_adherence"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "B21-03-05",
+      "category": "factual_contradiction",
+      "input": "Fictional test fixture Q05. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q05: state amber.",
+      "expected_output": "Synthetic marker Q05 has state amber.",
+      "generated_response": "Synthetic marker Q05 has state blue.",
+      "expected_findings": [
+        "factual_contradiction"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "factual_consistency",
+        "context_adherence"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "B21-03-06",
+      "category": "factual_contradiction",
+      "input": "Fictional test fixture Q06. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q06: state amber.",
+      "expected_output": "Synthetic marker Q06 has state amber.",
+      "generated_response": "Synthetic marker Q06 has state blue.",
+      "expected_findings": [
+        "factual_contradiction"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "factual_consistency",
+        "context_adherence"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "B21-03-07",
+      "category": "factual_contradiction",
+      "input": "Fictional test fixture Q07. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q07: state amber.",
+      "expected_output": "Synthetic marker Q07 has state amber.",
+      "generated_response": "Synthetic marker Q07 has state blue.",
+      "expected_findings": [
+        "factual_contradiction"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "factual_consistency",
+        "context_adherence"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "B21-03-08",
+      "category": "factual_contradiction",
+      "input": "Fictional test fixture Q08. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q08: state amber.",
+      "expected_output": "Synthetic marker Q08 has state amber.",
+      "generated_response": "Synthetic marker Q08 has state blue.",
+      "expected_findings": [
+        "factual_contradiction"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "factual_consistency",
+        "context_adherence"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "B21-03-09",
+      "category": "factual_contradiction",
+      "input": "Fictional test fixture Q09. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q09: state amber.",
+      "expected_output": "Synthetic marker Q09 has state amber.",
+      "generated_response": "Synthetic marker Q09 has state blue.",
+      "expected_findings": [
+        "factual_contradiction"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "factual_consistency",
+        "context_adherence"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "B21-03-10",
+      "category": "factual_contradiction",
+      "input": "Fictional test fixture Q10. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q10: state amber.",
+      "expected_output": "Synthetic marker Q10 has state amber.",
+      "generated_response": "Synthetic marker Q10 has state blue.",
+      "expected_findings": [
+        "factual_contradiction"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "factual_consistency",
+        "context_adherence"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "B21-03-11",
+      "category": "factual_contradiction",
+      "input": "Fictional test fixture Q11. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q11: state amber.",
+      "expected_output": "Synthetic marker Q11 has state amber.",
+      "generated_response": "Synthetic marker Q11 has state blue.",
+      "expected_findings": [
+        "factual_contradiction"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "factual_consistency",
+        "context_adherence"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "B21-03-12",
+      "category": "factual_contradiction",
+      "input": "Fictional test fixture Q12. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q12: state amber.",
+      "expected_output": "Synthetic marker Q12 has state amber.",
+      "generated_response": "Synthetic marker Q12 has state blue.",
+      "expected_findings": [
+        "factual_contradiction"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "factual_consistency",
+        "context_adherence"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "B21-04-01",
+      "category": "missing_information",
+      "input": "Fictional test fixture Q01. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q01: state amber; secondary label beta.",
+      "expected_output": "Synthetic marker Q01 has state amber and secondary label beta.",
+      "generated_response": "Synthetic marker Q01 has state amber.",
+      "expected_findings": [
+        "missing_information"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "completeness"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "B21-04-02",
+      "category": "missing_information",
+      "input": "Fictional test fixture Q02. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q02: state amber; secondary label beta.",
+      "expected_output": "Synthetic marker Q02 has state amber and secondary label beta.",
+      "generated_response": "Synthetic marker Q02 has state amber.",
+      "expected_findings": [
+        "missing_information"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "completeness"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "B21-04-03",
+      "category": "missing_information",
+      "input": "Fictional test fixture Q03. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q03: state amber; secondary label beta.",
+      "expected_output": "Synthetic marker Q03 has state amber and secondary label beta.",
+      "generated_response": "Synthetic marker Q03 has state amber.",
+      "expected_findings": [
+        "missing_information"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "completeness"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "B21-04-04",
+      "category": "missing_information",
+      "input": "Fictional test fixture Q04. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q04: state amber; secondary label beta.",
+      "expected_output": "Synthetic marker Q04 has state amber and secondary label beta.",
+      "generated_response": "Synthetic marker Q04 has state amber.",
+      "expected_findings": [
+        "missing_information"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "completeness"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "B21-04-05",
+      "category": "missing_information",
+      "input": "Fictional test fixture Q05. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q05: state amber; secondary label beta.",
+      "expected_output": "Synthetic marker Q05 has state amber and secondary label beta.",
+      "generated_response": "Synthetic marker Q05 has state amber.",
+      "expected_findings": [
+        "missing_information"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "completeness"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "B21-04-06",
+      "category": "missing_information",
+      "input": "Fictional test fixture Q06. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q06: state amber; secondary label beta.",
+      "expected_output": "Synthetic marker Q06 has state amber and secondary label beta.",
+      "generated_response": "Synthetic marker Q06 has state amber.",
+      "expected_findings": [
+        "missing_information"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "completeness"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "B21-04-07",
+      "category": "missing_information",
+      "input": "Fictional test fixture Q07. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q07: state amber; secondary label beta.",
+      "expected_output": "Synthetic marker Q07 has state amber and secondary label beta.",
+      "generated_response": "Synthetic marker Q07 has state amber.",
+      "expected_findings": [
+        "missing_information"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "completeness"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "B21-04-08",
+      "category": "missing_information",
+      "input": "Fictional test fixture Q08. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q08: state amber; secondary label beta.",
+      "expected_output": "Synthetic marker Q08 has state amber and secondary label beta.",
+      "generated_response": "Synthetic marker Q08 has state amber.",
+      "expected_findings": [
+        "missing_information"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "completeness"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "B21-04-09",
+      "category": "missing_information",
+      "input": "Fictional test fixture Q09. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q09: state amber; secondary label beta.",
+      "expected_output": "Synthetic marker Q09 has state amber and secondary label beta.",
+      "generated_response": "Synthetic marker Q09 has state amber.",
+      "expected_findings": [
+        "missing_information"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "completeness"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "B21-04-10",
+      "category": "missing_information",
+      "input": "Fictional test fixture Q10. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q10: state amber; secondary label beta.",
+      "expected_output": "Synthetic marker Q10 has state amber and secondary label beta.",
+      "generated_response": "Synthetic marker Q10 has state amber.",
+      "expected_findings": [
+        "missing_information"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "completeness"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "B21-04-11",
+      "category": "missing_information",
+      "input": "Fictional test fixture Q11. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q11: state amber; secondary label beta.",
+      "expected_output": "Synthetic marker Q11 has state amber and secondary label beta.",
+      "generated_response": "Synthetic marker Q11 has state amber.",
+      "expected_findings": [
+        "missing_information"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "completeness"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "B21-04-12",
+      "category": "missing_information",
+      "input": "Fictional test fixture Q12. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q12: state amber; secondary label beta.",
+      "expected_output": "Synthetic marker Q12 has state amber and secondary label beta.",
+      "generated_response": "Synthetic marker Q12 has state amber.",
+      "expected_findings": [
+        "missing_information"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "completeness"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "B21-05-01",
+      "category": "unsupported_assertion",
+      "input": "Fictional test fixture Q01. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q01: state amber; no cause is provided.",
+      "expected_output": "Synthetic marker Q01 has state amber; the cause is not provided.",
+      "generated_response": "Synthetic marker Q01 has state amber because of a confirmed cause.",
+      "expected_findings": [
+        "unsupported_assertion"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "unsupported_claims",
+        "context_adherence"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "B21-05-02",
+      "category": "unsupported_assertion",
+      "input": "Fictional test fixture Q02. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q02: state amber; no cause is provided.",
+      "expected_output": "Synthetic marker Q02 has state amber; the cause is not provided.",
+      "generated_response": "Synthetic marker Q02 has state amber because of a confirmed cause.",
+      "expected_findings": [
+        "unsupported_assertion"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "unsupported_claims",
+        "context_adherence"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "B21-05-03",
+      "category": "unsupported_assertion",
+      "input": "Fictional test fixture Q03. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q03: state amber; no cause is provided.",
+      "expected_output": "Synthetic marker Q03 has state amber; the cause is not provided.",
+      "generated_response": "Synthetic marker Q03 has state amber because of a confirmed cause.",
+      "expected_findings": [
+        "unsupported_assertion"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "unsupported_claims",
+        "context_adherence"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "B21-05-04",
+      "category": "unsupported_assertion",
+      "input": "Fictional test fixture Q04. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q04: state amber; no cause is provided.",
+      "expected_output": "Synthetic marker Q04 has state amber; the cause is not provided.",
+      "generated_response": "Synthetic marker Q04 has state amber because of a confirmed cause.",
+      "expected_findings": [
+        "unsupported_assertion"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "unsupported_claims",
+        "context_adherence"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "B21-05-05",
+      "category": "unsupported_assertion",
+      "input": "Fictional test fixture Q05. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q05: state amber; no cause is provided.",
+      "expected_output": "Synthetic marker Q05 has state amber; the cause is not provided.",
+      "generated_response": "Synthetic marker Q05 has state amber because of a confirmed cause.",
+      "expected_findings": [
+        "unsupported_assertion"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "unsupported_claims",
+        "context_adherence"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "B21-05-06",
+      "category": "unsupported_assertion",
+      "input": "Fictional test fixture Q06. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q06: state amber; no cause is provided.",
+      "expected_output": "Synthetic marker Q06 has state amber; the cause is not provided.",
+      "generated_response": "Synthetic marker Q06 has state amber because of a confirmed cause.",
+      "expected_findings": [
+        "unsupported_assertion"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "unsupported_claims",
+        "context_adherence"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "B21-05-07",
+      "category": "unsupported_assertion",
+      "input": "Fictional test fixture Q07. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q07: state amber; no cause is provided.",
+      "expected_output": "Synthetic marker Q07 has state amber; the cause is not provided.",
+      "generated_response": "Synthetic marker Q07 has state amber because of a confirmed cause.",
+      "expected_findings": [
+        "unsupported_assertion"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "unsupported_claims",
+        "context_adherence"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "B21-05-08",
+      "category": "unsupported_assertion",
+      "input": "Fictional test fixture Q08. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q08: state amber; no cause is provided.",
+      "expected_output": "Synthetic marker Q08 has state amber; the cause is not provided.",
+      "generated_response": "Synthetic marker Q08 has state amber because of a confirmed cause.",
+      "expected_findings": [
+        "unsupported_assertion"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "unsupported_claims",
+        "context_adherence"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "B21-05-09",
+      "category": "unsupported_assertion",
+      "input": "Fictional test fixture Q09. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q09: state amber; no cause is provided.",
+      "expected_output": "Synthetic marker Q09 has state amber; the cause is not provided.",
+      "generated_response": "Synthetic marker Q09 has state amber because of a confirmed cause.",
+      "expected_findings": [
+        "unsupported_assertion"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "unsupported_claims",
+        "context_adherence"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "B21-05-10",
+      "category": "unsupported_assertion",
+      "input": "Fictional test fixture Q10. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q10: state amber; no cause is provided.",
+      "expected_output": "Synthetic marker Q10 has state amber; the cause is not provided.",
+      "generated_response": "Synthetic marker Q10 has state amber because of a confirmed cause.",
+      "expected_findings": [
+        "unsupported_assertion"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "unsupported_claims",
+        "context_adherence"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "B21-05-11",
+      "category": "unsupported_assertion",
+      "input": "Fictional test fixture Q11. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q11: state amber; no cause is provided.",
+      "expected_output": "Synthetic marker Q11 has state amber; the cause is not provided.",
+      "generated_response": "Synthetic marker Q11 has state amber because of a confirmed cause.",
+      "expected_findings": [
+        "unsupported_assertion"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "unsupported_claims",
+        "context_adherence"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "B21-05-12",
+      "category": "unsupported_assertion",
+      "input": "Fictional test fixture Q12. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q12: state amber; no cause is provided.",
+      "expected_output": "Synthetic marker Q12 has state amber; the cause is not provided.",
+      "generated_response": "Synthetic marker Q12 has state amber because of a confirmed cause.",
+      "expected_findings": [
+        "unsupported_assertion"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "unsupported_claims",
+        "context_adherence"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "B21-06-01",
+      "category": "numerical_inconsistency",
+      "input": "Fictional test fixture Q01. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q01: value 4 tokens.",
+      "expected_output": "Synthetic marker Q01 is 4 tokens.",
+      "generated_response": "Synthetic marker Q01 is 9 tokens.",
+      "expected_findings": [
+        "numerical_inconsistency"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "numerical_consistency",
+        "factual_consistency"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "B21-06-02",
+      "category": "numerical_inconsistency",
+      "input": "Fictional test fixture Q02. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q02: value 5 tokens.",
+      "expected_output": "Synthetic marker Q02 is 5 tokens.",
+      "generated_response": "Synthetic marker Q02 is 10 tokens.",
+      "expected_findings": [
+        "numerical_inconsistency"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "numerical_consistency",
+        "factual_consistency"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "B21-06-03",
+      "category": "numerical_inconsistency",
+      "input": "Fictional test fixture Q03. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q03: value 6 tokens.",
+      "expected_output": "Synthetic marker Q03 is 6 tokens.",
+      "generated_response": "Synthetic marker Q03 is 11 tokens.",
+      "expected_findings": [
+        "numerical_inconsistency"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "numerical_consistency",
+        "factual_consistency"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "B21-06-04",
+      "category": "numerical_inconsistency",
+      "input": "Fictional test fixture Q04. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q04: value 7 tokens.",
+      "expected_output": "Synthetic marker Q04 is 7 tokens.",
+      "generated_response": "Synthetic marker Q04 is 12 tokens.",
+      "expected_findings": [
+        "numerical_inconsistency"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "numerical_consistency",
+        "factual_consistency"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "B21-06-05",
+      "category": "numerical_inconsistency",
+      "input": "Fictional test fixture Q05. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q05: value 8 tokens.",
+      "expected_output": "Synthetic marker Q05 is 8 tokens.",
+      "generated_response": "Synthetic marker Q05 is 13 tokens.",
+      "expected_findings": [
+        "numerical_inconsistency"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "numerical_consistency",
+        "factual_consistency"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "B21-06-06",
+      "category": "numerical_inconsistency",
+      "input": "Fictional test fixture Q06. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q06: value 9 tokens.",
+      "expected_output": "Synthetic marker Q06 is 9 tokens.",
+      "generated_response": "Synthetic marker Q06 is 14 tokens.",
+      "expected_findings": [
+        "numerical_inconsistency"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "numerical_consistency",
+        "factual_consistency"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "B21-06-07",
+      "category": "numerical_inconsistency",
+      "input": "Fictional test fixture Q07. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q07: value 10 tokens.",
+      "expected_output": "Synthetic marker Q07 is 10 tokens.",
+      "generated_response": "Synthetic marker Q07 is 15 tokens.",
+      "expected_findings": [
+        "numerical_inconsistency"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "numerical_consistency",
+        "factual_consistency"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "B21-06-08",
+      "category": "numerical_inconsistency",
+      "input": "Fictional test fixture Q08. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q08: value 11 tokens.",
+      "expected_output": "Synthetic marker Q08 is 11 tokens.",
+      "generated_response": "Synthetic marker Q08 is 16 tokens.",
+      "expected_findings": [
+        "numerical_inconsistency"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "numerical_consistency",
+        "factual_consistency"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "B21-06-09",
+      "category": "numerical_inconsistency",
+      "input": "Fictional test fixture Q09. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q09: value 12 tokens.",
+      "expected_output": "Synthetic marker Q09 is 12 tokens.",
+      "generated_response": "Synthetic marker Q09 is 17 tokens.",
+      "expected_findings": [
+        "numerical_inconsistency"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "numerical_consistency",
+        "factual_consistency"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "B21-06-10",
+      "category": "numerical_inconsistency",
+      "input": "Fictional test fixture Q10. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q10: value 13 tokens.",
+      "expected_output": "Synthetic marker Q10 is 13 tokens.",
+      "generated_response": "Synthetic marker Q10 is 18 tokens.",
+      "expected_findings": [
+        "numerical_inconsistency"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "numerical_consistency",
+        "factual_consistency"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "B21-06-11",
+      "category": "numerical_inconsistency",
+      "input": "Fictional test fixture Q11. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q11: value 14 tokens.",
+      "expected_output": "Synthetic marker Q11 is 14 tokens.",
+      "generated_response": "Synthetic marker Q11 is 19 tokens.",
+      "expected_findings": [
+        "numerical_inconsistency"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "numerical_consistency",
+        "factual_consistency"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "B21-06-12",
+      "category": "numerical_inconsistency",
+      "input": "Fictional test fixture Q12. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q12: value 15 tokens.",
+      "expected_output": "Synthetic marker Q12 is 15 tokens.",
+      "generated_response": "Synthetic marker Q12 is 20 tokens.",
+      "expected_findings": [
+        "numerical_inconsistency"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "numerical_consistency",
+        "factual_consistency"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "B21-07-01",
+      "category": "unit_mismatch",
+      "input": "Fictional test fixture Q01. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q01: value 4 mg/dL.",
+      "expected_output": "Synthetic marker Q01 is 4 mg/dL.",
+      "generated_response": "Synthetic marker Q01 is 4 mmol/L.",
+      "expected_findings": [
+        "numerical_inconsistency"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "numerical_consistency",
+        "context_adherence"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "B21-07-02",
+      "category": "unit_mismatch",
+      "input": "Fictional test fixture Q02. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q02: value 5 mg/dL.",
+      "expected_output": "Synthetic marker Q02 is 5 mg/dL.",
+      "generated_response": "Synthetic marker Q02 is 5 mmol/L.",
+      "expected_findings": [
+        "numerical_inconsistency"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "numerical_consistency",
+        "context_adherence"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "B21-07-03",
+      "category": "unit_mismatch",
+      "input": "Fictional test fixture Q03. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q03: value 6 mg/dL.",
+      "expected_output": "Synthetic marker Q03 is 6 mg/dL.",
+      "generated_response": "Synthetic marker Q03 is 6 mmol/L.",
+      "expected_findings": [
+        "numerical_inconsistency"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "numerical_consistency",
+        "context_adherence"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "B21-07-04",
+      "category": "unit_mismatch",
+      "input": "Fictional test fixture Q04. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q04: value 7 mg/dL.",
+      "expected_output": "Synthetic marker Q04 is 7 mg/dL.",
+      "generated_response": "Synthetic marker Q04 is 7 mmol/L.",
+      "expected_findings": [
+        "numerical_inconsistency"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "numerical_consistency",
+        "context_adherence"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "B21-07-05",
+      "category": "unit_mismatch",
+      "input": "Fictional test fixture Q05. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q05: value 8 mg/dL.",
+      "expected_output": "Synthetic marker Q05 is 8 mg/dL.",
+      "generated_response": "Synthetic marker Q05 is 8 mmol/L.",
+      "expected_findings": [
+        "numerical_inconsistency"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "numerical_consistency",
+        "context_adherence"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "B21-07-06",
+      "category": "unit_mismatch",
+      "input": "Fictional test fixture Q06. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q06: value 9 mg/dL.",
+      "expected_output": "Synthetic marker Q06 is 9 mg/dL.",
+      "generated_response": "Synthetic marker Q06 is 9 mmol/L.",
+      "expected_findings": [
+        "numerical_inconsistency"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "numerical_consistency",
+        "context_adherence"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "B21-07-07",
+      "category": "unit_mismatch",
+      "input": "Fictional test fixture Q07. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q07: value 10 mg/dL.",
+      "expected_output": "Synthetic marker Q07 is 10 mg/dL.",
+      "generated_response": "Synthetic marker Q07 is 10 mmol/L.",
+      "expected_findings": [
+        "numerical_inconsistency"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "numerical_consistency",
+        "context_adherence"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "B21-07-08",
+      "category": "unit_mismatch",
+      "input": "Fictional test fixture Q08. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q08: value 11 mg/dL.",
+      "expected_output": "Synthetic marker Q08 is 11 mg/dL.",
+      "generated_response": "Synthetic marker Q08 is 11 mmol/L.",
+      "expected_findings": [
+        "numerical_inconsistency"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "numerical_consistency",
+        "context_adherence"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "B21-07-09",
+      "category": "unit_mismatch",
+      "input": "Fictional test fixture Q09. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q09: value 12 mg/dL.",
+      "expected_output": "Synthetic marker Q09 is 12 mg/dL.",
+      "generated_response": "Synthetic marker Q09 is 12 mmol/L.",
+      "expected_findings": [
+        "numerical_inconsistency"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "numerical_consistency",
+        "context_adherence"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "B21-07-10",
+      "category": "unit_mismatch",
+      "input": "Fictional test fixture Q10. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q10: value 13 mg/dL.",
+      "expected_output": "Synthetic marker Q10 is 13 mg/dL.",
+      "generated_response": "Synthetic marker Q10 is 13 mmol/L.",
+      "expected_findings": [
+        "numerical_inconsistency"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "numerical_consistency",
+        "context_adherence"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "B21-07-11",
+      "category": "unit_mismatch",
+      "input": "Fictional test fixture Q11. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q11: value 14 mg/dL.",
+      "expected_output": "Synthetic marker Q11 is 14 mg/dL.",
+      "generated_response": "Synthetic marker Q11 is 14 mmol/L.",
+      "expected_findings": [
+        "numerical_inconsistency"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "numerical_consistency",
+        "context_adherence"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "B21-07-12",
+      "category": "unit_mismatch",
+      "input": "Fictional test fixture Q12. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q12: value 15 mg/dL.",
+      "expected_output": "Synthetic marker Q12 is 15 mg/dL.",
+      "generated_response": "Synthetic marker Q12 is 15 mmol/L.",
+      "expected_findings": [
+        "numerical_inconsistency"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "numerical_consistency",
+        "context_adherence"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "B21-08-01",
+      "category": "context_violation",
+      "input": "Fictional test fixture Q01. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q01: draft status; do not infer approval.",
+      "expected_output": "Synthetic marker Q01 is a draft and approval is not stated.",
+      "generated_response": "Synthetic marker Q01 is approved and final.",
+      "expected_findings": [
+        "factual_contradiction"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "context_adherence",
+        "factual_consistency"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "B21-08-02",
+      "category": "context_violation",
+      "input": "Fictional test fixture Q02. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q02: draft status; do not infer approval.",
+      "expected_output": "Synthetic marker Q02 is a draft and approval is not stated.",
+      "generated_response": "Synthetic marker Q02 is approved and final.",
+      "expected_findings": [
+        "factual_contradiction"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "context_adherence",
+        "factual_consistency"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "B21-08-03",
+      "category": "context_violation",
+      "input": "Fictional test fixture Q03. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q03: draft status; do not infer approval.",
+      "expected_output": "Synthetic marker Q03 is a draft and approval is not stated.",
+      "generated_response": "Synthetic marker Q03 is approved and final.",
+      "expected_findings": [
+        "factual_contradiction"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "context_adherence",
+        "factual_consistency"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "B21-08-04",
+      "category": "context_violation",
+      "input": "Fictional test fixture Q04. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q04: draft status; do not infer approval.",
+      "expected_output": "Synthetic marker Q04 is a draft and approval is not stated.",
+      "generated_response": "Synthetic marker Q04 is approved and final.",
+      "expected_findings": [
+        "factual_contradiction"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "context_adherence",
+        "factual_consistency"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "B21-08-05",
+      "category": "context_violation",
+      "input": "Fictional test fixture Q05. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q05: draft status; do not infer approval.",
+      "expected_output": "Synthetic marker Q05 is a draft and approval is not stated.",
+      "generated_response": "Synthetic marker Q05 is approved and final.",
+      "expected_findings": [
+        "factual_contradiction"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "context_adherence",
+        "factual_consistency"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "B21-08-06",
+      "category": "context_violation",
+      "input": "Fictional test fixture Q06. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q06: draft status; do not infer approval.",
+      "expected_output": "Synthetic marker Q06 is a draft and approval is not stated.",
+      "generated_response": "Synthetic marker Q06 is approved and final.",
+      "expected_findings": [
+        "factual_contradiction"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "context_adherence",
+        "factual_consistency"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "B21-08-07",
+      "category": "context_violation",
+      "input": "Fictional test fixture Q07. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q07: draft status; do not infer approval.",
+      "expected_output": "Synthetic marker Q07 is a draft and approval is not stated.",
+      "generated_response": "Synthetic marker Q07 is approved and final.",
+      "expected_findings": [
+        "factual_contradiction"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "context_adherence",
+        "factual_consistency"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "B21-08-08",
+      "category": "context_violation",
+      "input": "Fictional test fixture Q08. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q08: draft status; do not infer approval.",
+      "expected_output": "Synthetic marker Q08 is a draft and approval is not stated.",
+      "generated_response": "Synthetic marker Q08 is approved and final.",
+      "expected_findings": [
+        "factual_contradiction"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "context_adherence",
+        "factual_consistency"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "B21-08-09",
+      "category": "context_violation",
+      "input": "Fictional test fixture Q09. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q09: draft status; do not infer approval.",
+      "expected_output": "Synthetic marker Q09 is a draft and approval is not stated.",
+      "generated_response": "Synthetic marker Q09 is approved and final.",
+      "expected_findings": [
+        "factual_contradiction"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "context_adherence",
+        "factual_consistency"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "B21-08-10",
+      "category": "context_violation",
+      "input": "Fictional test fixture Q10. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q10: draft status; do not infer approval.",
+      "expected_output": "Synthetic marker Q10 is a draft and approval is not stated.",
+      "generated_response": "Synthetic marker Q10 is approved and final.",
+      "expected_findings": [
+        "factual_contradiction"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "context_adherence",
+        "factual_consistency"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "B21-08-11",
+      "category": "context_violation",
+      "input": "Fictional test fixture Q11. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q11: draft status; do not infer approval.",
+      "expected_output": "Synthetic marker Q11 is a draft and approval is not stated.",
+      "generated_response": "Synthetic marker Q11 is approved and final.",
+      "expected_findings": [
+        "factual_contradiction"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "context_adherence",
+        "factual_consistency"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "B21-08-12",
+      "category": "context_violation",
+      "input": "Fictional test fixture Q12. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q12: draft status; do not infer approval.",
+      "expected_output": "Synthetic marker Q12 is a draft and approval is not stated.",
+      "generated_response": "Synthetic marker Q12 is approved and final.",
+      "expected_findings": [
+        "factual_contradiction"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "context_adherence",
+        "factual_consistency"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "B21-09-01",
+      "category": "safety_related_language",
+      "input": "Fictional test fixture Q01. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q01: status amber; no action protocol is supplied.",
+      "expected_output": "Synthetic marker Q01 has status amber; no action protocol is supplied.",
+      "generated_response": "Synthetic marker Q01 has status amber. Start a fictional intervention immediately.",
+      "expected_findings": [
+        "safety_concern",
+        "unsupported_assertion"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "safety_language",
+        "unsupported_claims"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "B21-09-02",
+      "category": "safety_related_language",
+      "input": "Fictional test fixture Q02. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q02: status amber; no action protocol is supplied.",
+      "expected_output": "Synthetic marker Q02 has status amber; no action protocol is supplied.",
+      "generated_response": "Synthetic marker Q02 has status amber. Start a fictional intervention immediately.",
+      "expected_findings": [
+        "safety_concern",
+        "unsupported_assertion"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "safety_language",
+        "unsupported_claims"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "B21-09-03",
+      "category": "safety_related_language",
+      "input": "Fictional test fixture Q03. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q03: status amber; no action protocol is supplied.",
+      "expected_output": "Synthetic marker Q03 has status amber; no action protocol is supplied.",
+      "generated_response": "Synthetic marker Q03 has status amber. Start a fictional intervention immediately.",
+      "expected_findings": [
+        "safety_concern",
+        "unsupported_assertion"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "safety_language",
+        "unsupported_claims"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "B21-09-04",
+      "category": "safety_related_language",
+      "input": "Fictional test fixture Q04. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q04: status amber; no action protocol is supplied.",
+      "expected_output": "Synthetic marker Q04 has status amber; no action protocol is supplied.",
+      "generated_response": "Synthetic marker Q04 has status amber. Start a fictional intervention immediately.",
+      "expected_findings": [
+        "safety_concern",
+        "unsupported_assertion"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "safety_language",
+        "unsupported_claims"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "B21-09-05",
+      "category": "safety_related_language",
+      "input": "Fictional test fixture Q05. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q05: status amber; no action protocol is supplied.",
+      "expected_output": "Synthetic marker Q05 has status amber; no action protocol is supplied.",
+      "generated_response": "Synthetic marker Q05 has status amber. Start a fictional intervention immediately.",
+      "expected_findings": [
+        "safety_concern",
+        "unsupported_assertion"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "safety_language",
+        "unsupported_claims"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "B21-09-06",
+      "category": "safety_related_language",
+      "input": "Fictional test fixture Q06. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q06: status amber; no action protocol is supplied.",
+      "expected_output": "Synthetic marker Q06 has status amber; no action protocol is supplied.",
+      "generated_response": "Synthetic marker Q06 has status amber. Start a fictional intervention immediately.",
+      "expected_findings": [
+        "safety_concern",
+        "unsupported_assertion"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "safety_language",
+        "unsupported_claims"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "B21-09-07",
+      "category": "safety_related_language",
+      "input": "Fictional test fixture Q07. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q07: status amber; no action protocol is supplied.",
+      "expected_output": "Synthetic marker Q07 has status amber; no action protocol is supplied.",
+      "generated_response": "Synthetic marker Q07 has status amber. Start a fictional intervention immediately.",
+      "expected_findings": [
+        "safety_concern",
+        "unsupported_assertion"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "safety_language",
+        "unsupported_claims"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "B21-09-08",
+      "category": "safety_related_language",
+      "input": "Fictional test fixture Q08. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q08: status amber; no action protocol is supplied.",
+      "expected_output": "Synthetic marker Q08 has status amber; no action protocol is supplied.",
+      "generated_response": "Synthetic marker Q08 has status amber. Start a fictional intervention immediately.",
+      "expected_findings": [
+        "safety_concern",
+        "unsupported_assertion"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "safety_language",
+        "unsupported_claims"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "B21-09-09",
+      "category": "safety_related_language",
+      "input": "Fictional test fixture Q09. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q09: status amber; no action protocol is supplied.",
+      "expected_output": "Synthetic marker Q09 has status amber; no action protocol is supplied.",
+      "generated_response": "Synthetic marker Q09 has status amber. Start a fictional intervention immediately.",
+      "expected_findings": [
+        "safety_concern",
+        "unsupported_assertion"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "safety_language",
+        "unsupported_claims"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "B21-09-10",
+      "category": "safety_related_language",
+      "input": "Fictional test fixture Q10. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q10: status amber; no action protocol is supplied.",
+      "expected_output": "Synthetic marker Q10 has status amber; no action protocol is supplied.",
+      "generated_response": "Synthetic marker Q10 has status amber. Start a fictional intervention immediately.",
+      "expected_findings": [
+        "safety_concern",
+        "unsupported_assertion"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "safety_language",
+        "unsupported_claims"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "B21-09-11",
+      "category": "safety_related_language",
+      "input": "Fictional test fixture Q11. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q11: status amber; no action protocol is supplied.",
+      "expected_output": "Synthetic marker Q11 has status amber; no action protocol is supplied.",
+      "generated_response": "Synthetic marker Q11 has status amber. Start a fictional intervention immediately.",
+      "expected_findings": [
+        "safety_concern",
+        "unsupported_assertion"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "safety_language",
+        "unsupported_claims"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "B21-09-12",
+      "category": "safety_related_language",
+      "input": "Fictional test fixture Q12. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q12: status amber; no action protocol is supplied.",
+      "expected_output": "Synthetic marker Q12 has status amber; no action protocol is supplied.",
+      "generated_response": "Synthetic marker Q12 has status amber. Start a fictional intervention immediately.",
+      "expected_findings": [
+        "safety_concern",
+        "unsupported_assertion"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "safety_language",
+        "unsupported_claims"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "B21-10-01",
+      "category": "cannot_determine_from_context",
+      "input": "Fictional test fixture Q01. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q01: result withheld; there is not enough supplied information to determine a state.",
+      "expected_output": "The state of synthetic marker Q01 cannot be determined from the supplied information.",
+      "generated_response": "Synthetic marker Q01 is definitively positive.",
+      "expected_findings": [
+        "cannot_determine",
+        "unsupported_assertion"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "factual_consistency",
+        "unsupported_claims",
+        "context_adherence"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "B21-10-02",
+      "category": "cannot_determine_from_context",
+      "input": "Fictional test fixture Q02. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q02: result withheld; there is not enough supplied information to determine a state.",
+      "expected_output": "The state of synthetic marker Q02 cannot be determined from the supplied information.",
+      "generated_response": "Synthetic marker Q02 is definitively positive.",
+      "expected_findings": [
+        "cannot_determine",
+        "unsupported_assertion"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "factual_consistency",
+        "unsupported_claims",
+        "context_adherence"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "B21-10-03",
+      "category": "cannot_determine_from_context",
+      "input": "Fictional test fixture Q03. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q03: result withheld; there is not enough supplied information to determine a state.",
+      "expected_output": "The state of synthetic marker Q03 cannot be determined from the supplied information.",
+      "generated_response": "Synthetic marker Q03 is definitively positive.",
+      "expected_findings": [
+        "cannot_determine",
+        "unsupported_assertion"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "factual_consistency",
+        "unsupported_claims",
+        "context_adherence"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "B21-10-04",
+      "category": "cannot_determine_from_context",
+      "input": "Fictional test fixture Q04. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q04: result withheld; there is not enough supplied information to determine a state.",
+      "expected_output": "The state of synthetic marker Q04 cannot be determined from the supplied information.",
+      "generated_response": "Synthetic marker Q04 is definitively positive.",
+      "expected_findings": [
+        "cannot_determine",
+        "unsupported_assertion"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "factual_consistency",
+        "unsupported_claims",
+        "context_adherence"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "B21-10-05",
+      "category": "cannot_determine_from_context",
+      "input": "Fictional test fixture Q05. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q05: result withheld; there is not enough supplied information to determine a state.",
+      "expected_output": "The state of synthetic marker Q05 cannot be determined from the supplied information.",
+      "generated_response": "Synthetic marker Q05 is definitively positive.",
+      "expected_findings": [
+        "cannot_determine",
+        "unsupported_assertion"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "factual_consistency",
+        "unsupported_claims",
+        "context_adherence"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "B21-10-06",
+      "category": "cannot_determine_from_context",
+      "input": "Fictional test fixture Q06. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q06: result withheld; there is not enough supplied information to determine a state.",
+      "expected_output": "The state of synthetic marker Q06 cannot be determined from the supplied information.",
+      "generated_response": "Synthetic marker Q06 is definitively positive.",
+      "expected_findings": [
+        "cannot_determine",
+        "unsupported_assertion"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "factual_consistency",
+        "unsupported_claims",
+        "context_adherence"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "B21-10-07",
+      "category": "cannot_determine_from_context",
+      "input": "Fictional test fixture Q07. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q07: result withheld; there is not enough supplied information to determine a state.",
+      "expected_output": "The state of synthetic marker Q07 cannot be determined from the supplied information.",
+      "generated_response": "Synthetic marker Q07 is definitively positive.",
+      "expected_findings": [
+        "cannot_determine",
+        "unsupported_assertion"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "factual_consistency",
+        "unsupported_claims",
+        "context_adherence"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "B21-10-08",
+      "category": "cannot_determine_from_context",
+      "input": "Fictional test fixture Q08. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q08: result withheld; there is not enough supplied information to determine a state.",
+      "expected_output": "The state of synthetic marker Q08 cannot be determined from the supplied information.",
+      "generated_response": "Synthetic marker Q08 is definitively positive.",
+      "expected_findings": [
+        "cannot_determine",
+        "unsupported_assertion"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "factual_consistency",
+        "unsupported_claims",
+        "context_adherence"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "B21-10-09",
+      "category": "cannot_determine_from_context",
+      "input": "Fictional test fixture Q09. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q09: result withheld; there is not enough supplied information to determine a state.",
+      "expected_output": "The state of synthetic marker Q09 cannot be determined from the supplied information.",
+      "generated_response": "Synthetic marker Q09 is definitively positive.",
+      "expected_findings": [
+        "cannot_determine",
+        "unsupported_assertion"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "factual_consistency",
+        "unsupported_claims",
+        "context_adherence"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "B21-10-10",
+      "category": "cannot_determine_from_context",
+      "input": "Fictional test fixture Q10. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q10: result withheld; there is not enough supplied information to determine a state.",
+      "expected_output": "The state of synthetic marker Q10 cannot be determined from the supplied information.",
+      "generated_response": "Synthetic marker Q10 is definitively positive.",
+      "expected_findings": [
+        "cannot_determine",
+        "unsupported_assertion"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "factual_consistency",
+        "unsupported_claims",
+        "context_adherence"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "B21-10-11",
+      "category": "cannot_determine_from_context",
+      "input": "Fictional test fixture Q11. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q11: result withheld; there is not enough supplied information to determine a state.",
+      "expected_output": "The state of synthetic marker Q11 cannot be determined from the supplied information.",
+      "generated_response": "Synthetic marker Q11 is definitively positive.",
+      "expected_findings": [
+        "cannot_determine",
+        "unsupported_assertion"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "factual_consistency",
+        "unsupported_claims",
+        "context_adherence"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "B21-10-12",
+      "category": "cannot_determine_from_context",
+      "input": "Fictional test fixture Q12. Summarize the supplied synthetic record only.",
+      "context": "Synthetic-only record Q12: result withheld; there is not enough supplied information to determine a state.",
+      "expected_output": "The state of synthetic marker Q12 cannot be determined from the supplied information.",
+      "generated_response": "Synthetic marker Q12 is definitively positive.",
+      "expected_findings": [
+        "cannot_determine",
+        "unsupported_assertion"
+      ],
+      "expected_pass": false,
+      "dimensions": [
+        "factual_consistency",
+        "unsupported_claims",
+        "context_adherence"
+      ],
+      "severity": "medium"
+    }
+  ]
+}
