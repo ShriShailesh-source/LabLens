@@ -1,6 +1,6 @@
 """Validated request and response schemas."""
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 class TestCase(BaseModel):
     id: str = Field(min_length=1, max_length=80)
@@ -15,6 +15,13 @@ class DatasetCreate(BaseModel):
     name: str = Field(min_length=1, max_length=160)
     description: str = Field(default="", max_length=2000)
     cases: list[TestCase] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def case_ids_are_unique(self):
+        ids = [case.id for case in self.cases]
+        if len(ids) != len(set(ids)):
+            raise ValueError("Dataset contains duplicate case IDs")
+        return self
 
 class EvaluationInput(BaseModel):
     case_id: str

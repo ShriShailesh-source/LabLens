@@ -7,6 +7,14 @@ evaluator = DeterministicEvaluator()
 
 def evaluate_cases(cases: list[dict[str, Any]], outputs: list[dict[str, str]]) -> tuple[list[dict], dict, float]:
     """Evaluate outputs against matching cases and aggregate transparent metrics."""
+    case_ids = [case["id"] for case in cases]
+    duplicate_cases = sorted(key for key, count in Counter(case_ids).items() if count > 1)
+    if duplicate_cases:
+        raise ValueError(f"Dataset contains duplicate case IDs: {duplicate_cases}")
+    output_ids = [item["case_id"] for item in outputs]
+    duplicate_outputs = sorted(key for key, count in Counter(output_ids).items() if count > 1)
+    if duplicate_outputs:
+        raise ValueError(f"Outputs contain duplicate case IDs: {duplicate_outputs}")
     by_id = {item["case_id"]: item["response"] for item in outputs}
     case_by_id = {case["id"]: case for case in cases}
     unknown = set(by_id) - set(case_by_id)
@@ -35,7 +43,24 @@ def compare_results(results_a: list[dict], results_b: list[dict]) -> dict:
     a, b = {r["case_id"]: r for r in results_a}, {r["case_id"]: r for r in results_b}
     regressions = sorted(key for key in a.keys() & b.keys() if a[key]["passed"] and not b[key]["passed"])
     improvements = sorted(key for key in a.keys() & b.keys() if not a[key]["passed"] and b[key]["passed"])
+    differences = []
+    for key in sorted(a.keys() | b.keys()):
+        left, right = a.get(key), b.get(key)
+        if left is None or right is None:
+            change = "missing_from_a" if left is None else "missing_from_b"
+        elif left["passed"] and not right["passed"]:
+            change = "regression"
+        elif not left["passed"] and right["passed"]:
+            change = "improvement"
+        else:
+            change = "unchanged"
+        differences.append({"case_id": key, "change": change,
+            "response_a": left.get("response") if left else None,
+            "response_b": right.get("response") if right else None,
+            "findings_a": left.get("findings", []) if left else [],
+            "findings_b": right.get("findings", []) if right else []})
     return {"regression_count": len(regressions), "improvement_count": len(improvements),
             "regressions": regressions, "improvements": improvements,
+            "case_differences": differences,
             "summary_a": {"total": len(a), "passed": sum(x["passed"] for x in a.values()), "pass_rate": round(sum(x["passed"] for x in a.values())/len(a), 4) if a else 0},
             "summary_b": {"total": len(b), "passed": sum(x["passed"] for x in b.values()), "pass_rate": round(sum(x["passed"] for x in b.values())/len(b), 4) if b else 0}}

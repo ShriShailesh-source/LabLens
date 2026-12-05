@@ -66,15 +66,30 @@ def create_dataset(request: DatasetCreate, db: Session = Depends(get_db)):
 @router.get("/datasets")
 def list_datasets(db: Session = Depends(get_db)):
     records = list(db.scalars(select(DatasetRecord).order_by(DatasetRecord.created_at.desc())))
-    if not records:
-        return [{"id": None, "name": "LabLens Synthetic Starter", "description": "20 fictional scenarios bundled with LabLens", "cases": CASES}]
-    return records
+    starter = {"id": None, "name": "LabLens Synthetic Starter", "description": "20 fictional scenarios bundled with LabLens", "cases": CASES}
+    return [starter, *records]
 
 @router.post("/models/compare")
 def compare_models(request: CompareRequest, db: Session = Depends(get_db)):
     cases, dataset_id, dataset_name = _cases_for(db, request.dataset_id, request.cases)
-    a = _run(db, request.model_a, dataset_id, request.dataset_name or dataset_name, cases, request.outputs_a)
-    b = _run(db, request.model_b, dataset_id, request.dataset_name or dataset_name, cases, request.outputs_b)
+    try:
+        results_a, summary_a, score_a = evaluate_cases(cases, [item.model_dump() for item in request.outputs_a])
+        results_b, summary_b, score_b = evaluate_cases(cases, [item.model_dump() for item in request.outputs_b])
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    selected_name = request.dataset_name or dataset_name
+    a = EvaluationRecord(model_name=request.model_a, dataset_id=dataset_id, dataset_name=selected_name,
+        score=score_a, summary=summary_a, results=results_a)
+    b = EvaluationRecord(model_name=request.model_b, dataset_id=dataset_id, dataset_name=selected_name,
+        score=score_b, summary=summary_b, results=results_b)
+    db.add_all([a, b])
+    try:
+        db.commit()
+    except Exception as exc:
+        db.rollback()
+        raise HTTPException(500, "Comparison could not be persisted") from exc
+    db.refresh(a)
+    db.refresh(b)
     return {"model_a": request.model_a, "model_b": request.model_b,
             "comparison": compare_results(a.results, b.results), "evaluation_a": a, "evaluation_b": b}
 
