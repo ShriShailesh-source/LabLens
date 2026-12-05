@@ -19,6 +19,8 @@ class EvaluationRecord(Base):
     dataset_id: Mapped[int | None] = mapped_column(ForeignKey("datasets.id"), nullable=True)
     dataset_name: Mapped[str] = mapped_column(String(160), default="")
     score: Mapped[float] = mapped_column(Float)
+    evaluation_mode: Mapped[str] = mapped_column(String(20), default="deterministic", nullable=False)
+    evaluator_method: Mapped[str] = mapped_column(String(80), default="deterministic_v2", nullable=False)
     summary: Mapped[dict] = mapped_column(JSON)
     results: Mapped[list] = mapped_column(JSON)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(timezone.utc), index=True)

@@ -157,6 +157,7 @@ class DeterministicEvaluator(Evaluator):
                 "message": "Response is empty.", "evidence": []})
 
         passed = not findings
-        return {"passed": passed, "findings": findings, "method": self.method,
+        return {"passed": passed, "overall_score": 100.0 if passed else 0.0, "findings": findings,
+                "deterministic_findings": findings, "semantic_findings": [], "method": self.method,
                 "method_type": "deterministic", "human_review_required": (not passed) or case.get("severity") in {"high", "critical"},
                 "limitations": ["Deterministic text and numeric checks are not semantic judgments and do not establish medical truth or clinical safety."]}

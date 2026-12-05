@@ -1,5 +1,6 @@
 """Validated request and response schemas."""
 from datetime import datetime
+from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 class TestCase(BaseModel):
@@ -30,6 +31,7 @@ class EvaluationInput(BaseModel):
 
 class EvaluationRunRequest(BaseModel):
     model_name: str = Field(min_length=1, max_length=160)
+    mode: Literal["deterministic", "semantic", "hybrid"] = "deterministic"
     dataset_id: int | None = None
     dataset_name: str | None = None
     cases: list[TestCase] | None = None
@@ -38,6 +40,7 @@ class EvaluationRunRequest(BaseModel):
 class CompareRequest(BaseModel):
     model_a: str = Field(min_length=1, max_length=160)
     model_b: str = Field(min_length=1, max_length=160)
+    mode: Literal["deterministic", "semantic", "hybrid"] = "deterministic"
     dataset_id: int | None = None
     dataset_name: str | None = None
     cases: list[TestCase] | None = None
@@ -51,6 +54,8 @@ class EvaluationRecordOut(BaseModel):
     dataset_id: int | None
     dataset_name: str
     score: float
+    evaluation_mode: str
+    evaluator_method: str
     summary: dict
     results: list
     created_at: datetime

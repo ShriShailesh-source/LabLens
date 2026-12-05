@@ -1,29 +1,40 @@
 export const API = import.meta.env.VITE_API_URL ?? 'http://localhost:8000'
-
-export type Finding = { type:string; field?:string; severity:string; message:string; evidence:unknown }
+export type EvaluationMode='deterministic'|'semantic'|'hybrid'
+export type Finding = {type:string;field?:string;severity:string;message:string;evidence:unknown;source?:string;sources?:string[];confidence?:number;semantic_corroboration?:Finding}
+export type SemanticEvidence = {response_evidence:string;reference_evidence:string;explanation:string}
+export type SemanticDimension = {score:number;confidence:number;explanation:string;evidence:SemanticEvidence[]}
+export type SemanticAssessment = {
+  method:string;method_type:'semantic';overall_score:number;human_review_required:boolean
+  dimensions:Record<string,SemanticDimension>;findings:Finding[];limitations:string[]
+}
 export type CaseResult = {
-  case_id:string; category:string; severity:string; input:string; expected_output:string; response:string
-  passed:boolean; human_review_required:boolean; findings:Finding[]; method:string; method_type?:string; limitations:string[]
+  case_id:string;category:string;severity:string;input:string;expected_output:string;response:string
+  passed:boolean;overall_score:number;human_review_required:boolean;findings:Finding[];method:string;method_type?:string
+  deterministic_findings?:Finding[];semantic_findings?:Finding[];semantic?:SemanticAssessment;score_formula?:string;limitations:string[]
 }
 export type Summary = {
-  total:number; passed:number; failed:number; pass_rate:number; failure_rate:number
-  by_category:Record<string,{total:number;passed:number;failed:number;pass_rate:number}>
+  total:number;passed:number;failed:number;pass_rate:number;failure_rate:number;overall_score:number
+  evaluation_mode?:EvaluationMode;evaluator_methods?:string[]
+  by_category:Record<string,{total:number;passed:number;failed:number;pass_rate:number;overall_score?:number}>
+  dimension_scores?:Record<string,{score:number;confidence:number}>
 }
-export type Run = {id:number; model_name:string; dataset_name:string; score:number; summary:Summary; results:CaseResult[]; created_at:string}
+export type Run = {id:number;model_name:string;dataset_name:string;score:number;evaluation_mode:EvaluationMode;evaluator_method:string;summary:Summary;results:CaseResult[];created_at:string}
 export type TestCase = {id:string;input:string;expected_output:string;category:string;severity:string;criteria:string[];context?:string}
 export type Dataset = {id:number|null;name:string;description:string;cases:TestCase[]}
 export type Comparison = {
-  regression_count:number;improvement_count:number;regressions:string[];improvements:string[]
+  regression_count:number;improvement_count:number;regressions:string[];improvements:string[];overall_score_difference:number
+  dimension_differences:Record<string,{score_a:number;score_b:number;difference:number}>
   case_differences:{case_id:string;change:string;response_a:string|null;response_b:string|null;findings_a:Finding[];findings_b:Finding[]}[]
-  summary_a:{total:number;passed:number;pass_rate:number};summary_b:{total:number;passed:number;pass_rate:number}
+  summary_a:{total:number;passed:number;pass_rate:number;overall_score:number};summary_b:{total:number;passed:number;pass_rate:number;overall_score:number}
 }
 export type CompareResponse = {model_a:string;model_b:string;comparison:Comparison;evaluation_a:Run;evaluation_b:Run}
+export type EvaluatorStatus = {modes:EvaluationMode[];semantic_available:boolean;provider:{provider:string;configured:boolean;model:string|null;timeout_seconds:number;missing_settings:string[];configuration_error:string|null};limitations:string}
 export type DashboardSummary = {
   total_test_cases:number;total_runs:number;overall_score:number|null;latest_summary:Summary|null
   recent_runs:Run[];categories:string[];limitations:string
 }
 
-export async function api<T>(path:string, init?:RequestInit):Promise<T>{
+export async function api<T>(path:string,init?:RequestInit):Promise<T>{
   const response=await fetch(`${API}${path}`,{
     ...init,
     headers:{...(init?.body?{'Content-Type':'application/json'}:{}),...init?.headers},

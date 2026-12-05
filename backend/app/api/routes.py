@@ -1,14 +1,23 @@
 """Versioned REST endpoints for datasets and evaluations."""
+import asyncio
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 from app.db import get_db
 from app.models.entities import DatasetRecord, EvaluationRecord
 from app.schemas.api import DatasetCreate, EvaluationRunRequest, CompareRequest
-from app.services.evaluation import evaluate_cases, compare_results
+from app.services.evaluation import evaluate_cases_with_mode, compare_results
 from app.datasets.seed import CASES
+from app.evaluators.provider import (LLMConfig, ProviderConfigurationError,
+    ProviderRequestError, ProviderTimeoutError)
+from app.evaluators.semantic import SemanticOutputError
+from app.evaluators.semantic import SemanticEvaluator
 
 router = APIRouter(prefix="/api/v1")
+
+def get_semantic_evaluator() -> SemanticEvaluator:
+    """Dependency hook so tests and deployments can supply a provider implementation."""
+    return SemanticEvaluator()
 
 def _json_cases(cases):
     return [case.model_dump() if hasattr(case, "model_dump") else case for case in cases]
@@ -23,22 +32,32 @@ def _cases_for(db: Session, dataset_id, cases):
         return dataset.cases, dataset.id, dataset.name
     return CASES, None, "LabLens Synthetic Starter"
 
-def _run(db, model, dataset_id, dataset_name, cases, outputs):
+async def _run(db, model, dataset_id, dataset_name, cases, outputs, mode, semantic_evaluator):
     try:
-        results, summary, score = evaluate_cases(cases, [o.model_dump() for o in outputs])
+        results, summary, score = await evaluate_cases_with_mode(cases, [o.model_dump() for o in outputs], mode, semantic_evaluator)
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from exc
+    except ProviderConfigurationError as exc:
+        raise HTTPException(503, str(exc)) from exc
+    except ProviderTimeoutError as exc:
+        raise HTTPException(504, str(exc)) from exc
+    except ProviderRequestError as exc:
+        raise HTTPException(502, str(exc)) from exc
+    except SemanticOutputError as exc:
+        raise HTTPException(502, str(exc)) from exc
     record = EvaluationRecord(model_name=model, dataset_id=dataset_id, dataset_name=dataset_name,
-                              score=score, summary=summary, results=results)
+                              score=score, summary=summary, results=results,
+                              evaluation_mode=mode, evaluator_method=",".join(summary["evaluator_methods"]))
     db.add(record)
     db.commit()
     db.refresh(record)
     return record
 
 @router.post("/evaluations/run")
-def run_evaluation(request: EvaluationRunRequest, db: Session = Depends(get_db)):
+async def run_evaluation(request: EvaluationRunRequest, db: Session = Depends(get_db),
+                         semantic_evaluator: SemanticEvaluator = Depends(get_semantic_evaluator)):
     cases, dataset_id, dataset_name = _cases_for(db, request.dataset_id, request.cases)
-    return _run(db, request.model_name, dataset_id, request.dataset_name or dataset_name, cases, request.outputs)
+    return await _run(db, request.model_name, dataset_id, request.dataset_name or dataset_name, cases, request.outputs, request.mode, semantic_evaluator)
 
 @router.get("/evaluations")
 def list_evaluations(db: Session = Depends(get_db)):
@@ -70,18 +89,37 @@ def list_datasets(db: Session = Depends(get_db)):
     return [starter, *records]
 
 @router.post("/models/compare")
-def compare_models(request: CompareRequest, db: Session = Depends(get_db)):
+async def compare_models(request: CompareRequest, db: Session = Depends(get_db),
+                         semantic_evaluator: SemanticEvaluator = Depends(get_semantic_evaluator)):
     cases, dataset_id, dataset_name = _cases_for(db, request.dataset_id, request.cases)
+    selected_name = request.dataset_name or dataset_name
+    # Validate both output sets before making provider calls; evaluate in parallel for comparison.
     try:
-        results_a, summary_a, score_a = evaluate_cases(cases, [item.model_dump() for item in request.outputs_a])
-        results_b, summary_b, score_b = evaluate_cases(cases, [item.model_dump() for item in request.outputs_b])
+        await evaluate_cases_with_mode(cases, [item.model_dump() for item in request.outputs_a], "deterministic")
+        await evaluate_cases_with_mode(cases, [item.model_dump() for item in request.outputs_b], "deterministic")
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from exc
-    selected_name = request.dataset_name or dataset_name
+    try:
+        evaluated_a, evaluated_b = await asyncio.gather(
+            evaluate_cases_with_mode(cases, [item.model_dump() for item in request.outputs_a], request.mode, semantic_evaluator),
+            evaluate_cases_with_mode(cases, [item.model_dump() for item in request.outputs_b], request.mode, semantic_evaluator),
+        )
+        results_a, summary_a, score_a = evaluated_a
+        results_b, summary_b, score_b = evaluated_b
+    except ProviderConfigurationError as exc:
+        raise HTTPException(503, str(exc)) from exc
+    except ProviderTimeoutError as exc:
+        raise HTTPException(504, str(exc)) from exc
+    except ProviderRequestError as exc:
+        raise HTTPException(502, str(exc)) from exc
+    except SemanticOutputError as exc:
+        raise HTTPException(502, str(exc)) from exc
     a = EvaluationRecord(model_name=request.model_a, dataset_id=dataset_id, dataset_name=selected_name,
-        score=score_a, summary=summary_a, results=results_a)
+        score=score_a, summary=summary_a, results=results_a, evaluation_mode=request.mode,
+        evaluator_method=",".join(summary_a["evaluator_methods"]))
     b = EvaluationRecord(model_name=request.model_b, dataset_id=dataset_id, dataset_name=selected_name,
-        score=score_b, summary=summary_b, results=results_b)
+        score=score_b, summary=summary_b, results=results_b, evaluation_mode=request.mode,
+        evaluator_method=",".join(summary_b["evaluator_methods"]))
     db.add_all([a, b])
     try:
         db.commit()
@@ -103,3 +141,12 @@ def dashboard_summary(db: Session = Depends(get_db)):
             "latest_run": latest, "recent_runs": runs[:8],
             "categories": sorted({case["category"] for case in CASES}),
             "limitations": "Automated findings are not clinically validated conclusions."}
+
+@router.get("/evaluators")
+def evaluator_status():
+    """List supported evaluation modes and provider readiness without exposing secrets."""
+    config = LLMConfig.from_env()
+    status = config.public_status()
+    return {"modes": ["deterministic", "semantic", "hybrid"], "provider": status,
+        "semantic_available": status["configured"],
+        "limitations": "Semantic judge results may be incorrect and do not establish clinical truth."}
